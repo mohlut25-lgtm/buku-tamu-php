@@ -43,13 +43,10 @@ mysqli_stmt_close($stmt);
         
     </table>
 
-    <p style="margin-top: 15px;"><a href="index.php">Kembali ke Daftar Tamu</a>
-    <form method="POST" action="index.php?page=home" class="form-inline"
-        onsubmit="return confirm('Apakah Anda yakin ingin menghapus tamu ini?');">
-        <input type="hidden" name="hapus_id" value="<?php echo $tamu['id']; ?>">
-        <button type="submit" name="hapus" class="btn-hapus">Hapus Tamu</button>
-    </form>
-    </p>
+    <div class="aksi-grup"style="margin-top: 15px;>
+    
+
+    </div>
     <?php else: ?>
     <p>Tamu tidak ditemukan.</p>
     <p><a href="index.php?page=home">&laquo; Kembali ke Daftar Tamu</a></p>
