@@ -24,7 +24,7 @@
         // 1. Ambil nilai parameter 'page' dari URL, jika tidak ada, default ke 'home'
         $page = isset($_GET['page']) ? $_GET['page'] : 'home';
         // 2. Daftar halaman yang diizinkan
-        $allowed_pages = ['home', 'isi_tamu', 'detail', 'tentang', 'kontak', 'pesan'];
+        $allowed_pages = ['home', 'isi_tamu', 'edit_tamu', 'detail', 'tentang', 'kontak', 'pesan'];
         // 3. cek apakah halaman yang diminta ada di folder page
         if (in_array($page, $allowed_pages) && file_exists("page/$page.php")) {
             include "page/$page.php";
