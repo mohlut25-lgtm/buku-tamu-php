@@ -36,7 +36,7 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'home';
         ?>
     </main>
     <footer>
-        <p>&copy;  Daftar Buku Tamu Digital Lufi Web. All rights reserved.</p>
+        <p>&copy;  Daftar Buku Tamu Digital Lufi Web.</p>
     </footer>
 </body>
 </html>
