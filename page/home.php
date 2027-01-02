@@ -1,7 +1,7 @@
 <?php
+$pesan_hapus = "";
 if (isset($_POST['hapus'])) {
-    $hapus_id = ($_POST['hapus_id']) ?
-    (int) $_POST['hapus_id'] : 0;
+    $hapus_id = isset($_POST['hapus_id']) ? (int) $_POST['hapus_id'] : 0;
 
     if ($hapus_id > 0) {
         $stmt = mysqli_prepare($koneksi, "DELETE FROM tamu WHERE id = ?");
@@ -15,15 +15,14 @@ mysqli_stmt_close($stmt);
     }
 }
 ?>
-
+<div class="atas-halaman">
 <h2>Daftar Tamu</h2>
+<p><a href="index.php?page=isi_tamu" class="btn">+ Isi Buku Tamu</a></p></div>
 <?php echo $pesan_hapus; ?>
-<p><a href="index.php?page=isi_tamu" class="btn">+ Isi Buku Tamu</a></p>
-
 <?php
 $query = mysqli_query($koneksi, "SELECT * FROM tamu ORDER BY id DESC");
 ?>
-
+<div class="table-wrap">
 <table>
     <thead>
         <tr>
@@ -44,7 +43,7 @@ $query = mysqli_query($koneksi, "SELECT * FROM tamu ORDER BY id DESC");
                 <td><?php echo $no++; ?></td>
                 <td><?php echo htmlspecialchars($row['nama']); ?></td>
                 <td><?php echo htmlspecialchars($row['asal']); ?></td>
-                <td><?php echo htmlspecialchars($row['tujuan']); ?></td>
+                <td><span class="badge"><?php echo htmlspecialchars($row['tujuan']); ?></span></td>
                 <td><?php echo htmlspecialchars($row['pesan']); ?></td>
                 <td><?php echo date('d M Y H:i', strtotime($row['tanggal_isi'])); ?></td>
                 <td>
@@ -67,3 +66,4 @@ $query = mysqli_query($koneksi, "SELECT * FROM tamu ORDER BY id DESC");
         <?php endif; ?>
     </tbody>
 </table>
+</div>
